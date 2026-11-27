@@ -248,10 +248,12 @@
     max-width: 10em;
   }
   
-  .nav-item:hover, .nav-title:hover{
-    background-color: var(--lightblue);
-    color: var(--eggshell);
-    text-decoration: none;
+  @media (hover: hover) {
+    .nav-item:hover, .nav-title:hover{
+      background-color: var(--lightblue);
+      color: var(--eggshell);
+      text-decoration: none;
+    }
   }
   
   .nav-item:active {
@@ -384,10 +386,12 @@ button {
   align-items: center;
 }
 
-button:hover {
-  opacity: 0.5;
-  cursor: pointer;
-  background-color: var(--eggshell);
+@media (hover: hover) {
+  button:hover {
+    opacity: 0.5;
+    cursor: pointer;
+    background-color: var(--eggshell);
+  }
 }
 
 button:disabled {
@@ -437,8 +441,10 @@ button:disabled {
   cursor: pointer;
 }
 
-.clickable:hover{
-  opacity: 0.5;
+@media (hover: hover) {
+  .clickable:hover{
+    opacity: 0.5;
+  }
 }
 
 .underline {
@@ -815,7 +821,7 @@ hr {
   width: auto;
 }
 
-.invites, .currency-module, .security-module, .oauth-clients-module {
+.invites, .currency-module, .security-module, .oauth-clients-module, .sso-users-module {
   width: auto;
   max-width: 100%;
   margin: 1em;
@@ -862,6 +868,72 @@ hr {
   overflow-y: scroll;
 }
 
+/* An account in the admin's single sign-on user list. It is a button so it
+   can be opened from the keyboard; undo the full-width form button look. */
+button.admin-user {
+  max-width: none;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  color: var(--black);
+  font-weight: 400;
+}
+
+.admin-user-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5em;
+  min-width: 0;
+  text-align: left;
+}
+
+.admin-user-row .profile-icon {
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.admin-user-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-user-email {
+  font-size: 0.8rem;
+  color: var(--mediumblue);
+}
+
+.admin-user-labels {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.25em;
+  margin-top: 0.35em;
+}
+
+.admin-user-note {
+  margin: 0.5em;
+  font-size: 0.85rem;
+  color: var(--mediumblue);
+  text-align: center;
+}
+
+/* Account details in the admin's user modal: the picture keeps its size, and
+   the details move under it when the two don't fit side by side. */
+.user-wrapper > .profile-icon {
+  flex-shrink: 0;
+}
+
+.user-infolist {
+  min-width: min(12em, 100%);
+  overflow-wrap: anywhere;
+}
+
+/* Actions that delete something stand apart from the others. */
+button.button-danger {
+  color: var(--red);
+  border-color: var(--red);
+}
+
 .unselectable {
   -webkit-touch-callout: none;
   -webkit-user-select: none;
@@ -901,6 +973,7 @@ hr {
 .wish-price {
   margin: 0.25em 0.5em;
   padding: 0.25em 0.5em;
+  white-space: nowrap;
   background-color: var(--blue);
   border-radius: 1em;
   font-size: 0.75rem;
@@ -979,7 +1052,7 @@ hr {
   display: block;
   width: 80%;
   max-width: 700px;
-  max-height: 80%;
+  max-height: calc(100% - 2em);
   display: flex;
   flex-direction: column;
   /* nowrap: tall content scrolls vertically instead of wrapping into a second
@@ -1042,10 +1115,16 @@ hr {
   cursor: pointer;
 }
 
-/* 100% Image Width on Smaller Screens */
-@media only screen and (max-width: 700px){
-  .modal-content {
+/* Small or short screens (phones, landscape, an open on-screen keyboard): use
+   the whole screen for the modal, keeping just enough room for the close button. */
+@media only screen and (max-width: 700px), only screen and (max-height: 36em) {
+  .modal {
+    padding: 4em 0.5em 0.5em 0.5em;
+  }
+
+  .modalContent {
     width: 100%;
+    max-height: 100%;
   }
 }
 
@@ -1271,6 +1350,7 @@ textarea {
 
 .urlWrapper {
   text-align: center;
+  overflow-wrap: anywhere;
   border-radius: 0.5em;
   border: solid 0.15em var(--darkblue); 
   margin: 1em;
@@ -1356,7 +1436,8 @@ textarea {
 .user-wrapper {
   display: flex;
   flex-direction: row;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  gap: 0.5em;
   align-content: center;
   justify-content: space-around;
   align-items: center;
@@ -1449,12 +1530,29 @@ textarea {
 }
 
 .button-grouping-part {
-  padding: 0.25em 0.5em;
+  padding: 0.5em 1em;
   background-color: var(--lightblue);
   color: var(--white)
 }
 
-.button-grouping-part-border {
+/* The parts are buttons, so they can be reached and pressed from the keyboard;
+   undo the full-width form button look. */
+button.button-grouping-part {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  font-weight: 400;
+}
+
+@media (hover: hover) {
+  button.button-grouping-part:hover {
+    background-color: var(--mediumblue);
+  }
+}
+
+button.button-grouping-part-border {
   border-right: 0.15em solid var(--darkblue);
 }
 
@@ -1462,26 +1560,38 @@ textarea {
   background-color: var(--mediumblue);
 }
 
-.button-grouping-part-disabled {
-  padding: 0.25em 0.5em;
-  background-color: var(--lightblue);
-  color: var(--white)
+/* Labels for forms with several fields (the wish form): left-aligned above the
+   input they name, with optional fields marked as such. */
+.form-label {
+  display: block;
+  align-self: stretch;
+  margin: 0.5em 0.5em -0.25em 0.5em;
+  font-size: 1rem;
+  text-align: left;
 }
 
-.form-input-wrapper {
-  overflow: hidden;
-  box-sizing: inherit;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  flex-direction: row;
-  align-content: center;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  width: -webkit-fill-available;
-  width: -moz-available;
-  margin-top: 1em;
+.form-label-optional {
+  color: var(--mediumblue);
+  font-size: 0.85rem;
+}
+
+/* A form's own error message, shown in the form so it stays open. */
+.form-error {
+  align-self: stretch;
+  margin: 0.5em;
+}
+
+/* The quieter companion of a form's main button, e.g. "Cancel". */
+button.button-secondary {
+  margin-top: 0;
+  border-color: transparent;
+  background: transparent;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.wish-form-title {
+  margin-bottom: 0.25em;
 }
 
 .server-info-title {
@@ -1592,4 +1702,73 @@ textarea {
   width: -webkit-fill-available;
   width: -moz-available;
   margin: 0.3em 0;
+}
+
+/* Admin modules sit side by side where there is room, under the full-width
+   server info, instead of in one narrow column down the left. */
+#admin-page {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#admin-page .server-info {
+  flex: 1 1 100%;
+}
+
+/* Touch screens get larger targets for the icon buttons on cards and info
+   boxes. Below 22em a card's four icons would no longer fit beside its date,
+   so the narrowest phones keep the regular size. */
+@media (pointer: coarse) {
+  .bottom-right-button .icon-img.clickable {
+    padding: 0.35em;
+  }
+}
+
+@media (pointer: coarse) and (min-width: 22em) {
+  .profile-icon.clickable {
+    width: 2.5em;
+    height: 2.5em;
+  }
+}
+
+/* On phones a wish or wishlist card puts its title on a row of its own, under
+   the date and the action icons, rather than in a middle column only a few
+   letters wide. */
+@media screen and (max-width: 36em) {
+  .wish {
+    grid-template-columns: auto 1fr;
+  }
+
+  .wish > .wish-updatedat {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .wish > .profile {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .wish > .wish-title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .wishlist {
+    flex-wrap: wrap;
+  }
+
+  .wishlist > .profile {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .wishlist > .wishlist-title {
+    order: 3;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
 }
